@@ -1,38 +1,36 @@
 
 # General
 
-Building MiniMyth2 from sources involves so called cross-canadian compilatoion and by this it is quite time consuming process. It takes a long time to build and may fail to build on some systems. The build procedure has three stages:
+Building MiniMyth2 from sources involves so called cross-canadian compilation and by this it is quite time consuming process. It takes a long time to build and may fail to build on some systems. The build procedure has three stages:
 
 1. build the native environment
 1. build the cross environment
 1. build target MiniMyth2 image
 
-While most packages needed for MiniMyth2 only build their cross versions, some of the packages needed for MiniMyth2 such as LLVM, MySQL, some Xorg modules need to build their native versions in order to build their cross versions.
+While most packages needed for MiniMyth2 only build their cross versions, some of the packages needed for MiniMyth2 such as LLVM, MySQL, some Xorg modules needs to build their native versions in order to build their cross versions.
 
-This long, multi-stage, build process exists to ensure as high as possible independence from the local system on which MiniMyth2 is being built. Goal with MiniMyth2 build process is to avoid MiniMyth2 binaries to link to or depend on any of local system libraries. Also MiniMyth2 build process is removing impact of any differences in local system environment on resulting MiniMyth2 build.
+This long, multi-stage, build process exists to ensure as high as possible independence from the local system on which MiniMyth2 is being built. Goal with build process is to avoid MiniMyth2 binaries to link to or depend on any of local system libraries. Also MiniMyth2 build process is removing impact of any differences in local system environment on resulting MiniMyth2 build.
 
 Unfortunately, the price for this local system independence is time and disk space. For me, on a 3.4GHz Intel i7 3770 computer, running MiniMyth2 development KVM virtual machine with 8 cores, 4GB of RAM assigned and with Archlinux as host for MiniMyth2 build system - a complete build takes approximately 7 hours and 45GB of disk space.
 # Prerequisites
 
 The build system assumes that you are building on either an i386 or an x86_64 architecture computer that is running Linux. In addition, the build system assumes that you have a basic set of binaries and libraries installed, including:
 
-*git,
-*  bison,
-*     make,
-*     cvs,
-*     flex,
-*     gawk,
-*     gcc[gcc-multilib],
-*     grep,
-*     mercurial,
-*     patch,
-*     subversion,
-*     texinfo,
-*     wget,
-    
+*git
+*bison
+*make
+*cvs
+*flex
+*gawk
+*gcc[gcc-multilib]
+*grep
+*mercurial
+*patch
+*subversion
+*texinfo
+*wget
 
-The build system does its best to check for the presense of any needed binaries at the beginning of the build process.
-
+The build system does its best to check for the presence of any needed binaries at the beginning of the build process.
 In order to ensure independence from the local system on which MiniMyth2 is being built, the build system only uses these binaries and libraries for the early part of the native environment build stage. During the native environment build stage, the MiniMyth2 build system builds its own versions of these binaries and libraries (with the exception of cvs, git and subversion).
 
 Some Linux distributions, including Fedora, install and use ccache as part of their collection of developer packages. Unfortunately, ccache breaks the MiniMyth2 build system. Therefore, before you attempt to build MiniMyth2, make sure that the ccache package is not installed on your system.
