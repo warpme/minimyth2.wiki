@@ -1,13 +1,11 @@
 
 # General
 
-Building MiniMyth2 from sources is quite time consuming process. It takes a long time to build and may fail to build on some systems.
+Building MiniMyth2 from sources involves so called cross-canadian compilatoion and by this it is quite time consuming process. It takes a long time to build and may fail to build on some systems. The build procedure has three stages:
 
-The build system has three stages:
-
-1.     build the native environment,
-1.     build the cross environment and
-1.     build target MiniMyth2 image
+1. build the native environment
+1. build the cross environment
+1. build target MiniMyth2 image
 
 While most packages needed for MiniMyth2 only build their cross versions, some of the packages needed for MiniMyth2 such as LLVM, MySQL, some Xorg modules need to build their native versions in order to build their cross versions.
 
