@@ -16,95 +16,116 @@ Unfortunately, the price for this local system independence is time and disk spa
 
 The build system assumes that you are building on either an i386 or an x86_64 architecture computer that is running Linux. In addition, the build system assumes that you have a basic set of binaries and libraries installed, including:
 
-*git
-*bison
-*make
-*cvs
-*flex
-*gawk
-*gcc[gcc-multilib]
-*grep
-*mercurial
-*patch
-*subversion
-*texinfo
-*wget
+* git
+* bison
+* make
+* cvs
+* flex
+* gawk
+* mercurial
+* subversion
+* texinfo 
+* gcc
 
 The build system does its best to check for the presence of any needed binaries at the beginning of the build process.
 In order to ensure independence from the local system on which MiniMyth2 is being built, the build system only uses these binaries and libraries for the early part of the native environment build stage. During the native environment build stage, the MiniMyth2 build system builds its own versions of these binaries and libraries (with the exception of cvs, git and subversion).
 
 Some Linux distributions, including Fedora, install and use ccache as part of their collection of developer packages. Unfortunately, ccache breaks the MiniMyth2 build system. Therefore, before you attempt to build MiniMyth2, make sure that the ccache package is not installed on your system.
-Retrieving the build system from the GIT
 
-MiniMyth2 uses GIT as sources control system.
+# Build instructions
 
-To use you will need the GIT client, which should be available through your Linux distribution's package management system.
+If your local system meets the prerequisites, and you have obtained a copy of the MiniMyth2 build system by retrieving the build system from the GIT, then you are ready to build MiniMyth2.
 
-Once you have installed the GIT client, you can clone MiniMyth2 sources from GIT server located here: MiniMyth2 GIT.
+## Building procedure:
 
-Information on how to use GIT can be found in the free online tutorials like in example: "try.github.io".
-Build instructions
+* Configure the build system with your settings in your `$(HOME)/.minimyth2/minimyth.conf.mk` file.
+These settings override the default settings in the build system's `{build-root}/script/minimyth.conf.mk` file, where {build-root} is the root directory of the MiniMyth2 build system. 
+* Be sure to set mm_HOME variable in `$(HOME)/.minimyth2/minimyth.conf.mk` with path of the root directory of the MiniMyth2 build system. The build system does its best to check for stale, incorrect or missing settings, but it cannot catch everything. Therefore, be sure that your `$(HOME)/.minimyth2/minimyth.conf.mk` file is up-to-date and contains correct values for settings that you need for building MiniMyth2.
+* Clean the entire build system by running the command: `cd {build-root} ; make clean`.
+* Download the distribution source files by running the following command: `cd ${build-root} ; make garchive`. Because some source tarballs are large and some download servers are slow, this can take awhile.
+* Build MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make build`. This is the step that take a long time.
+* Install MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make install`.
 
-If your local system meets the prerequisites, and you have obtained a copy of the MiniMyth2 build system by Retrieving the build system from the GIT, then you are ready to build MiniMyth2.
+## Quick build guide for Ubuntu 16.04 LTS or 18.04 LTS 
+(just those two were tested)
 
-# You can build MiniMyth2 by following steps:
+Start terminal and run commands below:
 
-    Configure the build system with your settings in your '$(HOME)/.minimyth2/minimyth.conf.mk' file. These settings override the default settings in the build system's '{build-root}/script/minimyth.conf.mk' file, where '{build-root}' is the root directory of the MiniMyth2 build system. Be sure to set 'mm_HOME' variable in '$(HOME)/.minimyth2/minimyth.conf.mk' with path of the root directory of the MiniMyth2 build system. The build system does its best to check for stale, incorrect or missing settings, but it cannot catch everything. Therefore, be sure that your '$(HOME)/.minimyth2/minimyth.conf.mk' file is up-to-date and contains correct values for settings that you need for building MiniMyth2.
-    Clean the entire build system by running the command 'cd {build-root} ; make clean'.
-    Download the distribution source files by running the following command 'cd ${build-root} ; make garchive'. Because some source tarballs are large and some download servers are slow, this can take awhile.
-    Build MiniMyth2 by running the following command 'cd ${build-root}/script/meta/minimyth ; make build'. This is the step that take a long time.
-    Install MiniMyth2 by running the following command 'cd ${build-root}/script/meta/minimyth ; make install'.
+`sudo apt install git bison make cvs flex gawk mercurial subversion texinfo gcci-multilib`
 
-## For Ubuntu 16.04 LTS or 18.04 LTS (just those two were tested) quick build guide is folowing:
+`cd Desktop`
 
-    Start terminal and run commands below:
-`    sudo apt install git bison make cvs flex gawk mercurial subversion texinfo gcc-multilib`
-    `cd Desktop`
-    `git clone https://github.com/warpme/minimyth2.git`
-    `mkdir ../.minimyth2`
-    `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
-    `set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to minimyth2 build-root directory`
-    `cd Desktop/minimyth2/script/`
-    `make garchive`
-    `cd Desktop/minimyth2/script/meta/minimyth/`
-    `make build`
+`git clone https://github.com/warpme/minimyth2.git`
 
-## For ArchLinux (tested on 21-12-2019 rolling release state) quick build guide is folowing:
+`mkdir ../.minimyth2`
 
-    Start terminal, and run commands below:
-`    sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc patch wget`
-    `git clone https://github.com/warpme/minimyth2.git`
-    `mkdir .minimyth2`
-    `cp minimyth2/minimyth.conf.mk.example.aarch64 .minimyth2/minimyth.conf.mk`
-    `set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to minimyth2 build-root directory`
-    `cd minimyth2/script/`
-    `make garchive`
-    `cd minimyth2/script/meta/minimyth/`
-    `make build`
+`cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
-## For Fedora (tested on Fedora31) quick build guide is folowing:
 
-    Start terminal and run commands below:
-    `sudo dnf install bison make cvs flex gawk mercurial subversion texinfo gcc gcc-c++ patch wget`
-    `cd Desktop`
-    `git clone https://github.com/warpme/minimyth2.git`
-    `mkdir ../.minimyth2`
-    `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
-    `set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to minimyth2 build-root directory`
-    `cd Desktop/minimyth2/script/`
-    `make garchive`
-    `cd Desktop/minimyth2/script/meta/minimyth/`
-    `make build`
+Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
+
+`cd Desktop/minimyth2/script/`
+
+`make garchive`
+
+`cd Desktop/minimyth2/script/meta/minimyth/`
+
+`make build`
+
+## Quick build guide for ArchLinux 
+(tested on 21-12-2019 rolling release state)
+
+Start terminal, and run commands below:
+
+`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc patch wget`
+
+`git clone https://github.com/warpme/minimyth2.git`
+
+`mkdir .minimyth2`
+
+`cp minimyth2/minimyth.conf.mk.example.aarch64 .minimyth2/minimyth.conf.mk`
+
+Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
+
+`cd minimyth2/script/`
+
+`make garchive`
+
+`cd minimyth2/script/meta/minimyth/`
+
+`make build`
+
+## Quick build guide for Fedora
+(tested on Fedora31)
+
+Start terminal and run commands below:
+
+`sudo dnf install bison make cvs flex gawk mercurial subversion texinfo gcc gcc-c++ patch wget`
+
+`cd Desktop`
+
+`git clone https://github.com/warpme/minimyth2.git`
+
+`mkdir ../.minimyth2`
+
+`cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
+
+set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
+
+`cd Desktop/minimyth2/script/`
+
+`make garchive`
+
+`cd Desktop/minimyth2/script/meta/minimyth/`
+
+`make build`
 
 While care is taken to make sure the the build system is free of bugs, assuming that it is free of bugs would be foolish. If a bug in the build system caused the build system to install files in the wrong location, then your local system could be crippled. Therefore, the build system performs checks to reduce the chance that it will damage the system.
 
-First, the build system checks whether or not you are the root user (any user with UID='0' or GID='0'). If you are the root user, then the build system prints an error message and exits. Everything, with the exception of parts of 'make install', can be done as a user with very limited access rights.
+* First, the build system checks whether or not you are the root user (any user with UID='0' or GID='0'). If you are the root user, then the build system prints an error message and exits. Everything, with the exception of parts of 'make install', can be done as a user with very limited access rights.
 
-Second, the build system checks whether or not you have write access to typical system directories. If you have write access to any of these directories, then the build system prints an error message and exits.
+* Second, the build system checks whether or not you have write access to typical system directories. If you have write access to any of these directories, then the build system prints an error message and exits.
 
-However, 'make install' needs to perform the following operations as root:
+However, when `mm_INSTALL_NFS_ROOT=yes` in `$(HOME)/{build-root}/minimyth.conf.mk` issuing `make install` command may may prompt you for the root password as command needs to perform the operations as root when install script makes copy of files to the TFTP and NFS directories.
 
-    copy files to the TFTP and NFS directories, when mm_INSTALL_NFS_ROOT='yes'
-
-As a result, 'make install' may prompt you for the root password, depending on your settings in '$(HOME)/{build-root}/minimyth.conf.mk'.
 
