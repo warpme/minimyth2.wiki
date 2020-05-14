@@ -1,5 +1,5 @@
 # cross-compilation in canadian model
-MiniMyth2 uses cross-compilation in canadian model to build all appliance. Process of building cross-compilation environment used to build MiniMyth2 to target architecture is (more-or-less) following:
+MiniMyth2 uses cross-compilation in canadian model to build all target architecture binaries. From high-level point of view - process of building cross-compilation environment used to build MiniMyth2 is following:
 
 ### 1.build bootstrap compiler.
 In this steep – MiniMyth2 build process is using host OS installed compiler to build MiniMyth2 bootstrap build compiler called ‚gcc-shared’. Name ’shared’ comes from fact that this compiler ’shares’ standard C library (glibc) of host OS.  
