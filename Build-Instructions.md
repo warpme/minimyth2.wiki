@@ -48,77 +48,77 @@ These settings override the default settings in the build system's `{build-root}
 * Build MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make build`. This is the step that take a long time.
 * Install MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make install`.
 
-## Quick build guide for Ubuntu 16.04 LTS or 18.04 LTS 
-(just those two were tested)
+## Quick build guide for Ubuntu 20.04 LTS 
+(just this version was tested)
 
 Start terminal and run commands below:
 
-`sudo apt install git bison make cvs flex gawk mercurial subversion texinfo gcci-multilib`
+`sudo apt install git bison make cvs flex gawk mercurial subversion texinfo gcc-multilib g++`
 
-`cd Desktop`
+`cd ~/Desktop`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
-`mkdir ../.minimyth2`
+`mkdir ../.minimyth2 ../build`
 
 `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
 
-Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
+Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path
 
-`cd Desktop/minimyth2/script/`
+`cd ~/Desktop/minimyth2/script/`
 
 `make garchive`
 
-`cd Desktop/minimyth2/script/meta/minimyth/`
+`cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
 `make build`
 
 ## Quick build guide for ArchLinux 
-(tested on 21-12-2019 rolling release state)
+(tested on 20-03-2020 rolling release state)
 
 Start terminal, and run commands below:
 
-`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc patch wget`
+`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc patch wget which`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
-`mkdir .minimyth2`
+`mkdir .minimyth2 build`
 
 `cp minimyth2/minimyth.conf.mk.example.aarch64 .minimyth2/minimyth.conf.mk`
 
-Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
+Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path
 
-`cd minimyth2/script/`
+`cd ~/minimyth2/script/`
 
 `make garchive`
 
-`cd minimyth2/script/meta/minimyth/`
+`cd ~/minimyth2/script/meta/minimyth/`
 
 `make build`
 
 ## Quick build guide for Fedora
-(tested on Fedora31)
+(tested on Fedora32)
 
 Start terminal and run commands below:
 
-`sudo dnf install bison make cvs flex gawk mercurial subversion texinfo gcc gcc-c++ patch wget`
+`sudo dnf install bison make cvs flex gawk mercurial subversion texinfo gcc gcc-c++ patch wget git`
 
-`cd Desktop`
+`cd ~/Desktop`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
-`mkdir ../.minimyth2`
+`mkdir ../.minimyth2 ../build`
 
 `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
 set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
 
-`cd Desktop/minimyth2/script/`
+`cd ~/Desktop/minimyth2/script/`
 
 `make garchive`
 
-`cd Desktop/minimyth2/script/meta/minimyth/`
+`cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
 `make build`
 
