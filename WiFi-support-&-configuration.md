@@ -35,7 +35,35 @@ In case of unsuccessful WLAN connectivity:
 1. allow to boot MiniMyth2 with fallback to LAN connectivity
 1. telnet to MiniMyth2 and examine /var/log/iwctl.log
 
+If 
+WiFi using Connman 
 
+connecting to access point
+
+Start connman daemon
+connmand --nodevice=eth0 -n
+
+Start wpa_supplicant
+wpa_supplicant -u -O /run/wpa_supplicant
+
+
+Run the command connmanctl, it will take you to the prompt
+
+connmanctl> enable wifi 
+Enabled wifi
+
+connmanctl> agent on
+Agent registered
+
+connmanctl> scan wifi
+
+connmanctl> services 
+WarpedNET-2.4        wifi_88835ddee7af_5761727065644e45542d322e34_managed_psk
+………………….
+Scan completed for wifi
+
+connmanctl> connect wifi_88835ddee7af_5761727065644e45542d322e34_managed_psk
+<This asks for a pwd enter you pwd and the it says connected>
 
 
 
