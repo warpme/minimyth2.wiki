@@ -30,40 +30,35 @@ insert USB key or SD card with MiniMyth2 image into PC
 Now You can insert USB key / SD card into MiniMyth2 machine and it should connect successfully to WLAN.
 
 # Troubleshooting
-In case of unsuccessful WLAN connectivity:
-1. keep WLAN credentials in `minimyth.conf` file on `boot` partition
-1. allow to boot MiniMyth2 with fallback to LAN connectivity
-1. telnet to MiniMyth2 and examine /var/log/iwctl.log
+In case of unsuccessful WLAN connectivity You can telnet to MiniMyth2 and examine `/var/log/iwctl.log`
 
-If 
-WiFi using Connman 
+If there is risk that Linux kernel has issue with supporting Your's WLAN chipset or `IWD` software used by MiniMyth2 has issue with connectivity to Your's WiFi, MiniMyth2 has build-in alternative WLAN connection tool: `Connman`  
 
-connecting to access point
+To make test connection to using `Connman`, You can do following:
+1. telnet to MiniMyth2 machine
+1. type `killall iwd` to stop iwd daemon  
+1. Start connman daemon by typing `connmand --nodevice=eth0 -n`
+1. Start wpa_supplicant by starting new telent window and type `wpa_supplicant -u -O /run/wpa_supplicant`
+1. Start another telnet widnow and run the command `connmanctl`
+You should get the prompt `connmanctl>`. Type following:
 
-Start connman daemon
-connmand --nodevice=eth0 -n
+_connmanctl>_ `enable wifi`
 
-Start wpa_supplicant
-wpa_supplicant -u -O /run/wpa_supplicant
+_connmanctl>_ `agent on`
 
+_connmanctl>_ `scan wifi`
 
-Run the command connmanctl, it will take you to the prompt
+_connmanctl>_ `services`
 
-connmanctl> enable wifi 
-Enabled wifi
+_......_
+_list of wifi networks_
+_......_
 
-connmanctl> agent on
-Agent registered
+_connmanctl>_ `connect <Your WiFi network>`
 
-connmanctl> scan wifi
+This will ask for WiFi password so enter password and type Enter.
 
-connmanctl> services 
-WarpedNET-2.4        wifi_88835ddee7af_5761727065644e45542d322e34_managed_psk
-………………….
-Scan completed for wifi
-
-connmanctl> connect wifi_88835ddee7af_5761727065644e45542d322e34_managed_psk
-<This asks for a pwd enter you pwd and the it says connected>
+If connection will be unsuccessful - You can examine output of connmand, wpa_supplicant and kernel's dmesg to diagnose where potential issue is.
 
 
 
