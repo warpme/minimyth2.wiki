@@ -26,10 +26,11 @@ Alternatively You can edit settings in `minimyth.conf` residing on BOOT partitio
 
 ## If Your DB name/user/pass are different than 'mythconverg’ 'mythtv’ ,mythtv’
 You may edit in `minimyth.conf` file on SD card BOOT partition in settings:
-`MM_MASTER_DBUSERNAME='<MythTV DB username>'`
-`MM_MASTER_DBPASSWORD='<MythTV DB password>'`
-`MM_MASTER_DBNAME='<MythTV DB name>'`
-
+```
+MM_MASTER_DBUSERNAME='<MythTV DB username>'
+MM_MASTER_DBPASSWORD='<MythTV DB password>'
+MM_MASTER_DBNAME='<MythTV DB name>'
+```
 Alternatively You can setup TFTP infrastructure where MiniMyth2 will download `minimyth.config` with appropriate settings. 
 
 ## Some Remarks
