@@ -46,9 +46,11 @@ To Setup & Configure MiniMyth2 VoIP client You need to do following steeps:
 * First You need to configure MiniMyth2 SIP client by editing 
 [sip-daemon.conf](https://raw.githubusercontent.com/warpme/minimyth2/master/html/minimyth/conf/sip-daemon.conf).
 Key parameters to edit are:
-`sip_registrar                = <IP addr. of Asterisk SIP server>`
-`user                         = konto-201[202..208]`
-`password                     = <local_pass set in Asterisks sip.conf>`
+```
+sip_registrar                = <IP addr. of Asterisk SIP server>
+user                         = konto-201[202..208]
+password                     = <local_pass set in Asterisks sip.conf>
+```
 Above values should correspond to values You set in Asterisk config.
 When You correctly fill this file - You need to put this file in conf-ro dir.
 * Next You may edit phone-book and add desired phones numbers:
