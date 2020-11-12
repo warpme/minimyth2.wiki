@@ -22,8 +22,10 @@ To enable WLAN connectivity, pleas do following:
 insert USB key or SD card with MiniMyth2 image into PC
 1. mount `boot` partition
 1. open `minimyth.conf` in editor and edit:
-> * `MM_WLAN_SSID=`'WLAN_SSID'
-> * `MM_WLAN_PASS=`'WLAN_Password'
+```
+MM_WLAN_SSID=<WLAN_SSID>
+MM_WLAN_PASS=<WLAN_Password>
+```
 3. save minimyth.conf file
 1. unmount boot partition
 
@@ -41,21 +43,16 @@ To make test connection to using `Connman`, You can do following:
 1. Start wpa_supplicant by starting new telent window and type `wpa_supplicant -u -O /run/wpa_supplicant`
 1. Start another telnet widnow and run the command `connmanctl`
 You should get the prompt `connmanctl>`. Type following:
-
-_connmanctl>_ `enable wifi`
-
-_connmanctl>_ `agent on`
-
-_connmanctl>_ `scan wifi`
-
-_connmanctl>_ `services`
-
-_......_
-_list of wifi networks_
-_......_
-
-_connmanctl>_ `connect <Your WiFi network>`
-
+```
+connmanctl> enable wifi
+connmanctl> agent on
+connmanctl> scan wifi
+connmanctl> services
+......
+{list of wifi networks}
+......
+connmanctl> connect <Your WiFi network from listed above>
+```
 This will ask for WiFi password so enter password and type Enter.
 
 If connection will be unsuccessful - You can examine output of connmand, wpa_supplicant and kernel's dmesg to diagnose where potential issue is.
