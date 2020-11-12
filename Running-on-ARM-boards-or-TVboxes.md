@@ -10,9 +10,7 @@ To run MiniMyth2 on ARM single board computer or TVbox You may go with following
 1. Enjoy(*) working Mythtv frontend(**)
 
 (*)
-I prepared MiniMyth2 to run on Amlogic/Rockchip/Allwinner/Raspberry and at this moment I believe Raspberry RPI3 and Amlogic S905/S912 SoCs are ready to expose to wider audience to play with. (For G12A[B}/SM1 - I'm awaiting till Mesa Bifrost 3D engine will mature enough). 
-Rockchip/Allwinner: so far MythtTV development team developed perfectly working mythtv v4l2 support for stateful video decoding which is implemented in RPI3 and Amlogic SoCs.
-Stateless v4l2 support (used by Allwinner/Rockchip SoC) is under development at this moment.
+I prepared MiniMyth2 to run on Amlogic/Rockchip/Allwinner/Raspberry and at this moment quality of playback is good technology preview. It is not ready yet to daily usage as playback seek not works correctly. 
 
 (**)
 This will happen with zero-config effort if Your server and MythTV backend setup meets following criteria:
