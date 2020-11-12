@@ -14,10 +14,11 @@ This location should be available at root location of module 'mm2-updates' at rs
 
 # Configuration
 Exemplary of rsyncd.conf file for rsync daemon running on public on-line updates server:
-
-`port = 7135`
-`use chroot = yes`
-`list = no`
-`[mm2-updates]`
-`path = <server path to place where GAR build system puts files pointed by mm_ONLINE_UPDATES>`
-`read only = true`
+```
+port = 7135
+use chroot = yes
+list = no
+[mm2-updates]
+path = <server path to place where GAR build system puts files pointed by mm_ONLINE_UPDATES>
+read only = true
+```
