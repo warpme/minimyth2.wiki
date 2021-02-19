@@ -1,4 +1,0 @@
-## Samples test
-Here is short summary of tests I'm doing with some samples:
-
-Sample    | Allwinner H6 | Rochchip rk3328 | Rochchip rk3399 | Amlogic s905w | Amlogic s912 | Amlogic sm1 | AMD Kabini | Intel HD4000 | Intel z8500 | Nvidia ION2
