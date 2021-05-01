@@ -48,7 +48,7 @@ These settings override the default settings in the build system's `{build-root}
 * Build MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make build`. This is the step that take a long time.
 * Install MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make install`.
 
-## Quick build guide on Ubuntu 20.04 LTS 
+## Quick build guide on Ubuntu 21.04 
 (just this version was tested)
 
 Start terminal and run commands below:
@@ -66,16 +66,12 @@ Start terminal and run commands below:
 
 Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path
 
-`cd ~/Desktop/minimyth2/script/`
-
-`make garchive`
-
 `cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
 `make build`
 
 ## Quick build guide on ArchLinux 
-(tested on 20-03-2020 rolling release state)
+(tested on 20-04-2021 rolling release state)
 
 Start terminal, and run commands below:
 
@@ -89,16 +85,12 @@ Start terminal, and run commands below:
 
 Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path
 
-`cd ~/minimyth2/script/`
-
-`make garchive`
-
 `cd ~/minimyth2/script/meta/minimyth/`
 
 `make build`
 
 ## Quick build guide on Fedora
-(tested on Fedora32)
+(tested on Fedora34)
 
 Start terminal and run commands below:
 
@@ -113,10 +105,6 @@ Start terminal and run commands below:
 `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
 set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory
-
-`cd ~/Desktop/minimyth2/script/`
-
-`make garchive`
 
 `cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
