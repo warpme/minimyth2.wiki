@@ -5,7 +5,7 @@ To run MiniMyth2 on ARM single board computer or TVbox You may go with following
 1. Write image to SD card.
 1. If Your device is different than device for which SD card was prepared - pls do also steep 4 and steep 5.
 1. Mount SD card to have R/W access to `BOOT` partition on SD card.
-1. On BOOT partition put correct `xxx_dtb` device-tree file for Your board/box. All DT are in dtbs subdirectory. To to this - just copy desired `<device_model>.dtb` file to BOOT partition and rename file to `xxx_dtb`
+1. On BOOT partition put correct `xxx_dtb` device-tree file for Your board/box. All DT are in dtbs subdirectory. To do this - just copy desired `<device_model>.dtb` file to BOOT partition and rename file to `xxx_dtb` where 'xxx' is SoC family. Currently supported SoC families: are 'rk3328' 'rk3399' 'h6' 'h616'. (For amlogic edit uEnv.ini file)
 1. Insert SD card into board/TVbox SD card slot. It should boot!
 1. Enjoy(*) working Mythtv frontend(**)
 
