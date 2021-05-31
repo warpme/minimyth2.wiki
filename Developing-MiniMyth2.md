@@ -30,3 +30,20 @@ When You want to add new patch to existing package, basically You need:
 1. add `PATCHFILES = 'patch filename'` in make file
 1. run `make makesums` in package dir
 
+# Testing new binaries on target without new image generation
+For some most frequently changing components, MiniMyth2 has utility to quick rsync updated binaries from GAR system to RAMFS on running on target to test them without time consuming re-generation of rootfs & burning it to device boot flash memory.
+
+Utility script covers currently following components:
+* MythTV
+* Mesa3D
+* Linux Kernel
+* FFmpeg
+
+To use this capability:
+1. open telnet on target
+1. run `devel-update-component.sh`
+1. select desired component to update
+
+Note: above script requires some setup on GAR hosting machine. Script will print desired rsync.conf fragment for You. 
+GAR build system sets GAR host IP address & GAR home path in script at image build time - but it is worth to verify are those variables set correctly...
+    
