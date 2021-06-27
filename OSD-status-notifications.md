@@ -3,29 +3,29 @@
 It allows to use OSD for displaying basic information about:
 
 * Current on-going recordings 
-* Basic Frontend hardware status like CPU and System temperatures, fans, frontend uptime and resources consumption for major software tasks like mythfrontend process or Xorg server. 
-* Basic MythTV server hardware status like CPU and System temperatures, fans, frontend uptime and resources consumption for major software tasks like mythfrontend process or Xorg server. 
+* Basic Frontend hardware status like CPU and system temperatures, fans, frontend uptime and resources consumption for major software tasks like mythfrontend process or Xorg server. 
+* Basic MythTV server hardware status like CPU and system temperatures, fans, frontend uptime and resources consumption for major software tasks like mythfrontend process or Xorg server. 
 * Next recordings which are scheduled by MytTV backend. 
 
-This function was implemented with assumption that MythTV Frontend and Backend are running on the same machine or on separate machines. 
+This function was implemented with assumption that the MythTV Frontend and Backend could be running on the same machine or on separate machines. 
 
-As usually there is always too small amount of free buttons no remote - this function is controlled by single IR remote button KEY_STAR with following mapping:
+As usually there is always too few free buttons on the remote - this OSD status function is controlled by using the single IR remote button KEY_STAR with following mapping:
 
 * single press: show current on-going recordings 
-* double-press:  show basic Frontend status 
+* double-press: show basic Frontend status 
 * triple-press: show basic server Backend status 
 * quad-press: show list of up-coming recordings 
 
 ### HOW IT WORKS
-Function uses simple perl script for gathering CPU/Sys temps,fans and uptime by parsing output of "sensors" and "uptime" commands. For current on-going and next recordings, script parses status XML file downloaded from remote BE. After parsing desired data, script sends XML data structure towards FE via UDP and Frontend sows info on OSD screen. 
+The OSD status function uses simple perl script for gathering CPU/system temperatures, fans and uptime by parsing output of "sensors" and "uptime" commands. For the current on-going and next recordings, the script parses status XML file downloaded from remote backend. After parsing desired data, the script sends the XML data structure to the frontend via UDP and frontend shows the information on the OSD screen. 
 
 ### How to setup it 
 
-For proper operation of his function, following conditions must be fulfilled: 
+For proper operation of the OSD status function the following conditions must be fulfilled: 
 
-1. Backend system should have installed lm_sesnsors and uptime packages. 
+1. Backend system should have installed lm_sensors and uptime packages. 
 
-1. lm_sensors configuration (usually sensors.conf) should provide CPU/SYS temps/fans with following labels:
+1. lm_sensors configuration (usually sensors.conf) should provide CPU Temp/Sys Temp/Fan with following labels:
 
 > * "CPU Temp" or "CPU Temp[1|2]" or "core0[1|2|3] 
 > * "Sys Temp" 
@@ -34,9 +34,9 @@ For proper operation of his function, following conditions must be fulfilled:
 
 3. Minimyth2 should be able to execute remote shell commands on Backend machine. 
 
-This requires ssh infrastructure to be correctly setup on Backed machine. It means  correct setup of SSH RSA keys on Backend machine. 
-Minimyth2 has already build-in SSH RSA private key for this. 
-Corresponding public key which should be installed on Backend machine can be downloaded from Download section and should be added to Backend's `/root/.ssh/authorized_keys` file. 
+This requires ssh infrastructure to be correctly setup on the Backend machine. It means correct setup of SSH RSA keys on Backend machine. 
+Minimyth2 already has a built-in SSH RSA private key for this. 
+The corresponding public key (from the frontend) should be installed on Backend machine and can be downloaded from Download section and should be added to Backend's `/root/.ssh/authorized_keys` file. 
 Added entry should look like this: 
 
 `from="192.168.1.0/24" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDAOZRnxNV8+Bh+3dU/tQAz3p2LN4AaMmg+HkqDrk9huIYg52wAaLYtCv7VvQEn8dszv8qiKu 
