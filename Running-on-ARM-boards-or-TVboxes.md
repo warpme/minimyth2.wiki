@@ -34,7 +34,7 @@ MM_MASTER_DBNAME='<MythTV DB name>'
 Alternatively You can setup TFTP infrastructure where MiniMyth2 will download `minimyth.config` with appropriate settings. 
 
 ## Some Remarks
-MythTV uses hostnames for all communication between the frontend and backend
+MythTV uses hostnames for all communication between the frontend and backend.
 The Minimyth2 hostname used in this communication will be:
 * taken from DHCP server `option "<host-name>"` or
 * if server not provides host-name option - MiniMyth2 will use `"Myth-Frontend-<MAC-address>"` as host-name
