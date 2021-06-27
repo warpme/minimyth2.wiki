@@ -55,7 +55,7 @@ connmanctl> connect <your Wi-Fi network from listed above>
 ```
 This will ask for Wi-Fi password so enter password and type Enter.
 
-If connection will be unsuccessful - You can examine output of connmand, wpa_supplicant and kernel's dmesg to diagnose where potential issue is.
+If connection is unsuccessful - You can examine the output of connmand, wpa_supplicant and kernel's dmesg to diagnose where the potential issue is.
 
 
 
