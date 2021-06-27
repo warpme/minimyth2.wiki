@@ -39,9 +39,6 @@ Minimyth2 already has a built-in SSH RSA private key for this.
 The corresponding public key (from the frontend) should be installed on Backend machine and can be downloaded from Download section and should be added to Backend's `/root/.ssh/authorized_keys` file. 
 Added entry should look like this: 
 
-`from="192.168.1.0/24" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDAOZRnxNV8+Bh+3dU/tQAz3p2LN4AaMmg+HkqDrk9huIYg52wAaLYtCv7VvQEn8dszv8qiKu 
-5QifW6FxVyHp4uSIJcHDo/bYfXVZnLrbU3pcNoefKsn8t2ELUQ51VnLw6KUKhgoh6ORUaiPZrR3GmcUmvh77Oc67QSmvhhPz7G1Li699LC9ujwxi9h8nG7c4J4D4Za1EtAec 
-pq1RwMZ7uOIYNaUipADge+pPkuvZF6IVwwWXlma0+b2SFOt2HwjQFTfNvqi5RrI+esJn7B/qCe8rihmgHZ9JpfWvF3wUARuIG1p3F+QiPZiGLyu3OPwBNO9xDOKQZ5EcbglV 
-Io20Wd Minimyth2`
+`from="192.168.1.0/24" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDAOZRnxNV8+Bh+3dU/tQAz3p2LN4AaMmg+HkqDrk9huIYg52wAaLYtCv7VvQEn8dszv8qiKu5QifW6FxVyHp4uSIJcHDo/bYfXVZnLrbU3pcNoefKsn8t2ELUQ51VnLw6KUKhgoh6ORUaiPZrR3GmcUmvh77Oc67QSmvhhPz7G1Li699LC9ujwxi9h8nG7c4J4D4Za1EtAecpq1RwMZ7uOIYNaUipADge+pPkuvZF6IVwwWXlma0+b2SFOt2HwjQFTfNvqi5RrI+esJn7B/qCe8rihmgHZ9JpfWvF3wUARuIG1p3F+QiPZiGLyu3OPwBNO9xDOKQZ5EcbglVIo20Wd Minimyth2`
 
 **IMPORTANT: **For security reasons, it is very important to narrow number of hosts allowed to access Backend machine with this certificate. Ideal solution is to have separated IP subnetwork for all (and only) Frontends and add this IP subnetwork prefix to "from=" field in above certificate. 
