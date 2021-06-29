@@ -34,9 +34,21 @@ Now You can insert USB key / SD card into MiniMyth2 machine and it should connec
 # Troubleshooting
 In case of unsuccessful WLAN connectivity You can telnet to MiniMyth2 and examine `/var/log/iwctl.log`
 
-If there is risk that Linux kernel has issue with supporting your device's WLAN chipset or `IWD` software used by MiniMyth2 has issue with connectivity to your Wi-Fi, MiniMyth2 has build-in alternative WLAN connection tool: `Connman`  
+If iwctl.log not shows You any meaningful data, You can try repeat WLAN connection process manually:
+1. telnet to MiniMyth2 machine
+1. type `killall iwd` to stop iwd daemon  
+1. Start verbose iwd daemon by typing `iwd -d`
+1. Start iwctl by starting new telnet window and typing `iwctl`
+1. On iwctl command prompt scan for existing WLAN networks by typing `station wlan0 scan`
+1. Next list discovered WLAN networks: `station wlan0 get-networks`
+1. If all is OK, You should see Your desired WLAN network so You can connect: `station wlan0 connect <Your_WLAN_SSID>`. Provide password to Your WLAN - when iwctl will ask for it  
+1. Finally You may check for connection status by typing: `station wlan0 show`
 
-To make test connection to using `Connman`, You can do following:
+If You will discover any issues at any stage of above - You may switch to telnet session running iwd daemon and look for error messages...      
+
+If there is still issue with connecting to WLAN network by `IWD` software used by MiniMyth2, there is build-in alternative WLAN connection tool: `Connman`
+You may try connect with `Connman` with following procedure:   
+
 1. telnet to MiniMyth2 machine
 1. type `killall iwd` to stop iwd daemon  
 1. Start connman daemon by typing `connmand --nodevice=eth0 -n`
