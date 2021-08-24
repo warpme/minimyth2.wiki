@@ -71,11 +71,11 @@ Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root}
 `make build`
 
 ## Quick build guide on ArchLinux 
-(tested on 20-04-2021 rolling release state)
+(tested on 24-08-2021 rolling release state)
 
 Start terminal, and run commands below:
 
-`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc patch wget which`
+`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc glibc patch wget which`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
