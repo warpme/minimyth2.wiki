@@ -48,7 +48,7 @@ These settings override the default settings in the build system's `{build-root}
 * Build MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make build`. This is the step that take a long time.
 * Install MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make install`.
 
-## Quick build guide on Ubuntu 21.04 
+## Quick build guide on Ubuntu 21.10 
 (just this version was tested)
 
 Start terminal and run commands below:
@@ -90,7 +90,7 @@ Set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root}
 `make build`
 
 ## Quick build guide on Fedora
-(tested on Fedora34)
+(tested on Fedora35)
 
 Start terminal and run commands below:
 
