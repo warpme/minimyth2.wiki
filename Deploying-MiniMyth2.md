@@ -1,4 +1,37 @@
-# NETWORK BOOT HOW-TO
+# Overview
+
+You can deploy MiniMyth2 in 2 basic ways:
+
+1. Local boot from USB key / SD card (or HDD/SSD with some manual actions)
+1. Network boot 
+
+# Local boot
+
+To run MiniMyth2 installed locally on USB key / SD card You may go with following procedure:
+
+1. Go to https://github.com/warpme/minimyth2/releases and download SD card image.
+1. Write image to SD card.
+1. If Your:
+
+   - master MythTV backend has different IP than your DHCP server You should edit settings in minimyth.conf residing on BOOT partition of SD card. For this - please do step 4. Otherwise you can skip step 4.
+
+   - master MythTV backend DB name/user/pass are different from the default 'mythconverg' 'mythtv' 'mythtv' - You should edit settings in minimyth.conf residing on BOOT partition of SD card. For this - please do step 4. Otherwise you can skip step 4.
+
+1. Mount SD card to have R/W access to BOOT partition on SD card and set appropriate variables in minimyth.conf: 
+`MM_MASTER_SERVER=<DHCP_NEXT_SERVER address>`
+`MM_MASTER_DBUSERNAME='<MythTV DB username>'`
+`MM_MASTER_DBPASSWORD='<MythTV DB password>'`
+`MM_MASTER_DBNAME='<MythTV DB name>'`
+
+1. Insert SD card into board/TVbox SD card slot or to USB port (remember to set BIOS/EFI to boot from USB first). It should boot!
+1. Enjoy working MythTV frontend
+
+Now you can further customise MiniMyth2: [Customize MiniMyth2](https://github.com/warpme/minimyth2/wiki/Customizing-Appliance#basic-appliance-customization-how-to)
+
+# Network boot
+
+Preferred method for network boot is PXE mode with rootfs loaded via HTTP protocol.
+HTTP protocol is preferred over TFTP purely because of speed   
  
 ## PXE boot overview 
 In PXE based network boot, the following sequence occurs:
