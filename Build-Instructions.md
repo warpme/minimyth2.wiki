@@ -60,6 +60,7 @@ For building under dedicated 'minimyth' user, start terminal, and run commands:
 `passwd minimyth <pass>`
 
 relogin with user 'minimyth'
+
 start terminal and run commands below:
 
 `sudo apt install git bison make cvs flex gawk mercurial subversion texinfo gcc-multilib g++`
@@ -83,7 +84,7 @@ If you are not building under dedicated user 'minimyth' - set mm_HOME variable i
 
 You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
 
-For building under dedicated 'minimyth' user, start terminal, and run commands:
+For building under dedicated 'minimyth' user start terminal, and run commands:
  
 `useradd --create-home minimyth`
 
@@ -119,6 +120,7 @@ For building under dedicated 'minimyth' user, start terminal, and run commands:
 `passwd minimyth <pass>`
 
 relogin with user 'minimyth'
+
 start terminal and run commands below:
 
 `sudo dnf install bison make cvs flex gawk mercurial subversion texinfo gcc gcc-c++ patch wget git`
