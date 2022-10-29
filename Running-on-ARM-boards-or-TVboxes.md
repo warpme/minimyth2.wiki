@@ -10,7 +10,7 @@ To run MiniMyth2 on ARM single board computer or TVbox You may go with following
 1. Enjoy(*) working Mythtv frontend(**)
 
 (*)
-I prepared MiniMyth2 to run on Amlogic/Rockchip/Allwinner/Raspberry Pi and presently the quality of playback is good for the technology preview. It is not ready yet to daily usage as playback seek does not works correctly. 
+I prepared MiniMyth2 to run on Amlogic/Rockchip/Allwinner/Raspberry Pi and presently the quality of playback is good for daily use. 
 
 (**)
 This will happen with zero-config effort if Your server and MythTV backend setup meets following criteria:
