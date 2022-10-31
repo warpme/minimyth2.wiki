@@ -6,8 +6,28 @@ To run MiniMyth2 on ARM single board computer or TVbox You may go with following
 1. If your device is different than device for which SD card was prepared - please also do step 4 and step 5.
 1. Mount SD card to have R/W access to `BOOT` partition on SD card.
 1. On BOOT partition put correct `xxx_dtb` device-tree file for your board/box. All DT are in dtbs subdirectory. To do this - just copy desired `<device_model>.dtb` file to BOOT partition and rename file to `xxx_dtb` where 'xxx' is SoC family. Currently supported SoC families: are 'rk3328' 'rk3399' 'h6' 'h616'. (For amlogic edit uEnv.ini file)
-1. Insert SD card into board/TVbox SD card slot. It should boot!
-1. Enjoy(*) working Mythtv frontend(**)
+ - On Ubuntu procedurę is like this:
+   - insert SD Card
+   - do following commands:
+
+`mkdir /mnt/boot`
+
+`mount /dev/sdbX /mnt/boot/`
+
+`cp /mnt/boot/dtbs/<your SoC family>/<Your board.dtb>/mnt/boot/<your SoC family>_dtb`
+
+(example: `cp /mnt/dtbs/rockchip/rk3399-rock-pi-4a.dtb /mnt/rk3399_dtb`)
+
+`ls /mnt/boot/`
+
+`sync`
+
+`umount /mnt/boot/`
+
+  (X is Linux device assigned to Your SD card)
+
+6. Insert SD card into board/TVbox SD card slot. It should boot!
+7. Enjoy(*) working Mythtv frontend(**)
 
 (*)
 I prepared MiniMyth2 to run on Amlogic/Rockchip/Allwinner/Raspberry Pi and presently the quality of playback is good for daily use. 
