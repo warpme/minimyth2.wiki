@@ -48,8 +48,7 @@ These settings override the default settings in the build system's `{build-root}
 * Build MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make build`. This is the step that take a long time.
 * Install MiniMyth2 by running the following command: `cd ${build-root}/script/meta/minimyth ; make install`.
 
-## Quick build guide on Ubuntu 22.04 
-(just this version was tested)
+## Quick build guide on Ubuntu
 
 You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
 
@@ -80,7 +79,6 @@ If you are not building under dedicated user 'minimyth' - set mm_HOME variable i
 `make build`
 
 ## Quick build guide on ArchLinux 
-(tested on 24-05-2022 rolling release state)
 
 You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
 
@@ -94,7 +92,7 @@ relogin with user 'minimyth'
 
 start terminal, and run commands below:
 
-`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc glibc patch wget which`
+`sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc glibc patch wget which git`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
@@ -109,7 +107,6 @@ If you are not building under dedicated user 'minimyth' - set mm_HOME variable i
 `make build`
 
 ## Quick build guide on Fedora
-(tested on Fedora36)
 
 You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
 
