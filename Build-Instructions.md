@@ -74,7 +74,15 @@ start terminal and run commands below:
 
 If you are not building under dedicated user 'minimyth' - set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path. Skip setting mm_HOME when you are building under dedicated user 'minimyth'
 
+Also for Ubuntu you need change `mm_GARBUILD ?= x86_64-build-linux-gnu`
+to
+`mm_GARBUILD ?= $(shell gcc -dumpmachine)`
+
+Finally you can issue
+
 `cd ~/Desktop/minimyth2/script/meta/minimyth/`
+
+and start build by
 
 `make build`
 
