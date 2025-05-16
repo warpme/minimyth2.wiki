@@ -11,8 +11,8 @@ While most packages needed for MiniMyth2 only build their cross versions, some o
 
 This long, multi-stage, build process exists to ensure as high as possible independence from the local system on which MiniMyth2 is being built. Goal with build process is to avoid MiniMyth2 binaries to link to or depend on any of local system libraries. Also MiniMyth2 build process is removing impact of any differences in local system environment on resulting MiniMyth2 build.
 
-Unfortunately, the price for this local system independence is time and disk space. For me, on a 3.4GHz Intel i7 3770 computer, running MiniMyth2 development KVM virtual machine with 8 cores, 4GB of RAM assigned and with Archlinux as host for MiniMyth2 build system - a initial complete build takes approximately 10-11 hours and 65GB of disk space. 
-Please note: this amount time is consumed only for clean first build of system. After this stage - any change will require recompilation of only changed component - and because of cross compilation - recompilation will be realized with speed of build machine (fast multi-core i7 machine in my case) instead of target (i.e. low-power tiny ARM SoC).   
+Unfortunately, the price for this local system independence is time and disk space. For me, on a 4.1GHz 12c/24t builder, running MiniMyth2 build on 12c/24t, 32GB of RAM under Archlinux as host for MiniMyth2 build system - a initial complete build takes approximately 8-9 hours and 95GB of disk space. 
+Please note: this amount time is consumed only for clean first build of system. After this stage - any change will require recompilation of only changed component - and because of cross compilation - recompilation will be realised with speed of build machine (multi-core host machine) instead of target (i.e. low-power tiny ARM SoC).   
 
 # Prerequisites
 
@@ -50,15 +50,15 @@ These settings override the default settings in the build system's `{build-root}
 
 ## Quick build guide on Ubuntu
 
-You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
+You may consider to build under dedicated user `minimyth2` - but this is not mandatory.
 
-For building under dedicated 'minimyth' user, start terminal, and run commands:
+For building under dedicated `minimyth2` user, start terminal, and run commands:
  
-`useradd --create-home minimyth`
+`useradd --create-home minimyth2`
 
-`passwd minimyth <pass>`
+`passwd minimyth2 <pass>`
 
-relogin with user 'minimyth'
+relogin with user `minimyth2`
 
 start terminal and run commands below:
 
@@ -72,7 +72,7 @@ start terminal and run commands below:
 
 `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
-If you are not building under dedicated user 'minimyth' - set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path. Skip setting mm_HOME when you are building under dedicated user 'minimyth'
+If you are not building under dedicated user `minimyth2` - set `mm_HOME` variable in file `$(HOME)/.minimyth2/minimyth.conf.mk` to {build-root} directory path. You can skip setting `mm_HOME` when you are building under dedicated user `minimyth2`
 
 Also for Ubuntu you need change `mm_GARBUILD ?= x86_64-build-linux-gnu`
 to
@@ -86,45 +86,69 @@ and start build by
 
 `make build`
 
+When build ends with success, you may want to manage/install build artefacts (i.e. x86-64 PXE network boot files) or prepare SD card image for given board or install NFS boot/rootfs files, etc.
+
+Best way to do this is to run:
+
+`run.sh`
+
+script and select desired option. 
+
+NOTE: before attempt to manage/install build artefacts, please make sure relevant paths are correctly set in `~/.minimyth2/minimyth.conf.mk` config file.
+
 ## Quick build guide on ArchLinux 
 
-You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
+You may consider to build under dedicated user `minimyth2` - but this is not mandatory.
 
-For building under dedicated 'minimyth' user start terminal, and run commands:
+For building under dedicated `minimyth2` user, start terminal, and run commands:
  
-`useradd --create-home minimyth`
+`useradd --create-home minimyth2`
 
-`passwd minimyth <pass>`
+`passwd minimyth2 <pass>`
 
-relogin with user 'minimyth' 
+relogin with user `minimyth2`
 
 start terminal, and run commands below:
 
+`mkdir -p ~/Desktop`
+
 `sudo pacman -S bison make cvs flex gawk mercurial subversion texinfo gcc glibc patch wget which git`
+
+`mkdir ../.minimyth2 ../build`
+
+`cd ~/Desktop`
 
 `git clone https://github.com/warpme/minimyth2.git`
 
-`mkdir .minimyth2 build`
+`cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
-`cp minimyth2/minimyth.conf.mk.example.aarch64 .minimyth2/minimyth.conf.mk`
+If you are not building under dedicated user `minimyth2` - set `mm_HOME` variable in file `$(HOME)/.minimyth2/minimyth.conf.mk` to {build-root} directory path. You can skip setting `mm_HOME` when you are building under dedicated user `minimyth2`
 
-If you are not building under dedicated user 'minimyth' - set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path. Skip setting mm_HOME when you are building under dedicated user 'minimyth'
-
-`cd ~/minimyth2/script/meta/minimyth/`
+`cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
 `make build`
 
+When build ends with success, you may want to manage/install build artefacts (i.e. x86-64 PXE network boot files) or prepare SD card image for given board or install NFS boot/rootfs files, etc.
+
+Best way to do this is to run:
+
+`run.sh`
+
+script and select desired option. 
+
+NOTE: before attempt to manage/install build artefacts, please make sure relevant paths are correctly set in `~/.minimyth2/minimyth.conf.mk` config file.         
+
 ## Quick build guide on Fedora
 
-You may consider to build under dedicated user 'minimyth' - but this is not mandatory.
+You may consider to build under dedicated user `minimyth2` - but this is not mandatory.
 
-For building under dedicated 'minimyth' user, start terminal, and run commands:
+For building under dedicated `minimyth2` user, start terminal, and run commands:
  
-`useradd --create-home minimyth`
+`useradd --create-home minimyth2`
 
-`passwd minimyth <pass>`
+`passwd minimyth2 <pass>`
 
-relogin with user 'minimyth'
+relogin with user `minimyth2`
 
 start terminal and run commands below:
 
@@ -138,11 +162,22 @@ start terminal and run commands below:
 
 `cp minimyth2/minimyth.conf.mk.example.aarch64 ../.minimyth2/minimyth.conf.mk`
 
-If you are not building under dedicated user 'minimyth' - set mm_HOME variable in file $(HOME)/.minimyth2/minimyth.conf.mk to {build-root} directory path. Skip setting mm_HOME when you are building under dedicated user 'minimyth'
+If you are not building under dedicated user `minimyth2` - set `mm_HOME` variable in file `$(HOME)/.minimyth2/minimyth.conf.mk` to {build-root} directory path. You can skip setting `mm_HOME` when you are building under dedicated user `minimyth2`
 
 `cd ~/Desktop/minimyth2/script/meta/minimyth/`
 
 `make build`
+
+When build ends with success, you may want to manage/install build artefacts (i.e. x86-64 PXE network boot files) or prepare SD card image for given board or install NFS boot/rootfs files, etc.
+
+Best way to do this is to run:
+
+`run.sh`
+
+script and select desired option. 
+
+NOTE: before attempt to manage/install build artefacts, please make sure relevant paths are correctly set in `~/.minimyth2/minimyth.conf.mk` config file.
+
 
 While care is taken to make sure the the build system is free of bugs, assuming that it is free of bugs would be foolish. If a bug in the build system caused the build system to install files in the wrong location, then your local system could be crippled. Therefore, the build system performs checks to reduce the chance that it will damage the system.
 
