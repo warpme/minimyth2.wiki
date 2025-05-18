@@ -74,9 +74,11 @@ start terminal and run commands below:
 
 If you are not building under dedicated user `minimyth2` - set `mm_HOME` variable in file `$(HOME)/.minimyth2/minimyth.conf.mk` to {build-root} directory path. You can skip setting `mm_HOME` when you are building under dedicated user `minimyth2`
 
-Also for Ubuntu you need change `mm_GARBUILD ?= x86_64-build-linux-gnu`
-to
+Also for Ubuntu you need to change build gcc compiler prefix defined by `mm_GARBUILD` to native gcc machine name. Easiest way to do this is to add:
+
 `mm_GARBUILD ?= $(shell gcc -dumpmachine)`
+
+to `.minimyth2/minimyth.conf.mk` file.
 
 Finally you can issue
 
