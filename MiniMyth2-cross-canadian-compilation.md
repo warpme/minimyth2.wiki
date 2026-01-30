@@ -19,8 +19,6 @@ In this step - by using standard C library start-up files built in step4 - the b
 ### 6.build MiniMyth2 target standard C library (glibc)
 In this step - ’build’ compiler is used to build target standard C library (glibc) which is required to build main gcc compiler in next step.
 
-This step is ...... 
-
 ### 7.build MiniMyth2 'main' compiler 
 In this step the ’build’ compiler using target glibc from steep6 and compiler support library from step5 to finally build ’main’ gcc compiler used to compile all components of MiniMyth2 for selected target architecture (i386/x86_64/ARM/aarch64.)
 
