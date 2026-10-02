@@ -77,4 +77,10 @@ and
 
 You can verify is all zeroed by typig:
 
-`exdump -C -n 512 /dev/block/mmcblk0boot0`
+`hexdump -C -n 8192 /dev/block/mmcblk0boot0`
+
+`hexdump -C -n 8192 /dev/block/mmcblk0boot1`
+
+`hexdump -C -n 8192 /dev/block/mmcblk0`
+
+In all 3 cases You should see hexdump reports all zeros
